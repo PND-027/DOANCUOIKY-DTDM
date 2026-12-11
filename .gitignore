@@ -1,0 +1,11 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.env
+*.pem
+*credentials*
+.aws/
+bt
+PROJECT_SPEC.md
+WEEKLY_PLAN.md
