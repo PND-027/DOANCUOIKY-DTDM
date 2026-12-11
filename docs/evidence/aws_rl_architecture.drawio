@@ -1,0 +1,177 @@
+<mxfile host="app.diagrams.net" agent="draw.io">
+  <diagram id="aws-rl-architecture" name="AWS RL Training Architecture">
+    <mxGraphModel dx="1495" dy="1189" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1520" pageHeight="880" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=20;fontStyle=1;fontColor=#232F3E;" value="AWS RL Training &amp; Evaluation Architecture (Phase 1)" vertex="1">
+          <mxGeometry height="35" width="750" x="30" y="15" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_container" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8F9FA;strokeColor=#6C757D;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=14;spacingTop=10;fontSize=14;fontStyle=1;fontColor=#343A40;" value="External Environment (Local &amp; Git)" vertex="1">
+          <mxGeometry height="750" width="320" x="30" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="git_repo" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#F05032;strokeWidth=2;verticalAlign=top;spacingTop=10;spacingLeft=10;spacingRight=10;fontSize=12;fontColor=#212529;" value="&lt;b&gt;Git Repository&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#555;&quot;&gt;GitHub / GitLab&lt;/span&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left;font-size:11px;line-height:1.45;&quot;&gt;• Source code (&lt;i&gt;train.py, eval.py&lt;/i&gt;)&lt;br&gt;• IaC templates (CloudFormation / Terraform)&lt;br&gt;• Architecture &amp;amp; Phase docs (&lt;i&gt;docs/&lt;/i&gt;)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="150" width="270" x="55" y="115" as="geometry" />
+        </mxCell>
+        <mxCell id="local_machine" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0D6EFD;strokeWidth=2;verticalAlign=top;spacingTop=10;spacingLeft=10;spacingRight=10;fontSize=12;fontColor=#212529;" value="&lt;b&gt;Local Machine&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#555;&quot;&gt;Python 3.10+ · AWS CLI · boto3&lt;/span&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left;font-size:11px;line-height:1.45;&quot;&gt;• Phát triển &amp;amp; kiểm thử &lt;i&gt;train.py&lt;/i&gt;&lt;br&gt;• Đóng gói code lên S3 (&lt;i&gt;code/&lt;/i&gt;)&lt;br&gt;• Kích hoạt Training Job qua &lt;i&gt;boto3&lt;/i&gt;&lt;br&gt;• Phân tích kết quả &amp;amp; vẽ biểu đồ&lt;/div&gt;" vertex="1">
+          <mxGeometry height="180" width="270" x="55" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="local_analysis" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E7F1FF;strokeColor=#0D6EFD;strokeWidth=1.5;dashed=1;verticalAlign=top;spacingTop=10;spacingLeft=10;spacingRight=10;fontSize=12;fontColor=#084298;" value="&lt;b&gt;Post-Training Analysis&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#084298;&quot;&gt;Reward curves &amp;amp; benchmark&lt;/span&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left;font-size:11px;line-height:1.45;&quot;&gt;• Chạy script vẽ &lt;b&gt;Reward Curves&lt;/b&gt;&lt;br&gt;• Đánh giá video mô phỏng (.mp4)&lt;br&gt;• So sánh hiệu năng với &lt;b&gt;AWS DeepRacer&lt;/b&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="165" width="270" x="55" y="590" as="geometry" />
+        </mxCell>
+        <mxCell id="aws_cloud" parent="1" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=14;fontStyle=1;container=0;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_aws_cloud_alt;strokeColor=#232F3E;fillColor=#FFFDF9;verticalAlign=top;align=left;spacingLeft=30;fontColor=#232F3E;dashed=0;strokeWidth=2;" value="AWS Cloud" vertex="1">
+          <mxGeometry height="750" width="1060" x="430" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="aws_region" parent="1" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=1;container=0;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_region;strokeColor=#00A4A6;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;fontColor=#007E80;dashed=1;strokeWidth=1.5;" value="Region: us-east-1" vertex="1">
+          <mxGeometry height="695" width="1024" x="448" y="102" as="geometry" />
+        </mxCell>
+        <mxCell id="iam_role" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF5F5;strokeColor=#DD344C;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="115" width="290" x="1165" y="118" as="geometry" />
+        </mxCell>
+        <mxCell id="iam_icon" parent="1" style="outlineConnect=0;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.identity_and_access_management;fillColor=#DD344C;strokeColor=#ffffff;gradientColor=none;" value="" vertex="1">
+          <mxGeometry height="42" width="42" x="1180" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="iam_text" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=12;fontColor=#232F3E;" value="&lt;b&gt;AWS IAM · LabRole&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10.5px;color:#B02A37;&quot;&gt;Role có sẵn (không tạo mới)&lt;/span&gt;&lt;div style=&quot;font-size:10.5px;margin-top:6px;line-height:1.35;&quot;&gt;• S3 Read/Write Access&lt;br&gt;• CloudWatch Logs &amp;amp; Metrics Put&lt;/div&gt;" vertex="1">
+          <mxGeometry height="98" width="215" x="1232" y="126" as="geometry" />
+        </mxCell>
+        <mxCell id="s3_bucket" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F2FBF4;strokeColor=#3F8624;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="415" width="340" x="470" y="155" as="geometry" />
+        </mxCell>
+        <mxCell id="s3_icon" parent="1" style="outlineConnect=0;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.s3;fillColor=#3F8624;strokeColor=#ffffff;gradientColor=none;" value="" vertex="1">
+          <mxGeometry height="42" width="42" x="485" y="168" as="geometry" />
+        </mxCell>
+        <mxCell id="s3_header" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12.5;fontColor=#232F3E;" value="&lt;b&gt;Amazon S3 Bucket&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10.5px;color:#1E7E34;&quot;&gt;SSE-S3 · Private · Tags: Project, Owner&lt;/span&gt;" vertex="1">
+          <mxGeometry height="42" width="260" x="536" y="168" as="geometry" />
+        </mxCell>
+        <mxCell id="s3_code" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#3F8624;strokeWidth=1.5;align=left;spacingLeft=48;fontSize=12;" value="&lt;b&gt;code/&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10.5px;&quot;&gt;sourcedir.tar.gz (train.py, requirements.txt)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="65" width="304" x="488" y="228" as="geometry" />
+        </mxCell>
+        <mxCell id="s3_code_ico" parent="1" style="outlineConnect=0;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;shape=mxgraph.aws4.bucket;fillColor=#3F8624;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="32" width="30" x="500" y="244" as="geometry" />
+        </mxCell>
+        <mxCell id="s3_outputs" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#3F8624;strokeWidth=1.5;align=left;spacingLeft=48;fontSize=12;" value="&lt;b&gt;outputs/&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10.5px;&quot;&gt;model.zip (trained weights), eval_logs.csv&lt;/span&gt;" vertex="1">
+          <mxGeometry height="65" width="304" x="488" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="s3_outputs_ico" parent="1" style="outlineConnect=0;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;shape=mxgraph.aws4.bucket;fillColor=#3F8624;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="32" width="30" x="500" y="326" as="geometry" />
+        </mxCell>
+        <mxCell id="s3_videos" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#3F8624;strokeWidth=1.5;align=left;spacingLeft=48;fontSize=12;" value="&lt;b&gt;videos/&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10.5px;&quot;&gt;evaluation_rollout.mp4 (render episodes)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="65" width="304" x="488" y="392" as="geometry" />
+        </mxCell>
+        <mxCell id="s3_videos_ico" parent="1" style="outlineConnect=0;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;shape=mxgraph.aws4.bucket;fillColor=#3F8624;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="32" width="30" x="500" y="408" as="geometry" />
+        </mxCell>
+        <mxCell id="s3_reports" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#3F8624;strokeWidth=1.5;align=left;spacingLeft=48;fontSize=12;" value="&lt;b&gt;reports/&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10.5px;&quot;&gt;Summary metrics, benchmark artifacts&lt;/span&gt;" vertex="1">
+          <mxGeometry height="65" width="304" x="488" y="474" as="geometry" />
+        </mxCell>
+        <mxCell id="s3_reports_ico" parent="1" style="outlineConnect=0;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;shape=mxgraph.aws4.bucket;fillColor=#3F8624;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="32" width="30" x="500" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="sagemaker_job" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0F9F6;strokeColor=#01A88D;strokeWidth=2.5;" value="" vertex="1">
+          <mxGeometry height="285" width="490" x="965" y="275" as="geometry" />
+        </mxCell>
+        <mxCell id="sm_icon" parent="1" style="outlineConnect=0;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.sagemaker;fillColor=#01A88D;strokeColor=#ffffff;gradientColor=none;" value="" vertex="1">
+          <mxGeometry height="44" width="44" x="982" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="sm_header" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=13;fontColor=#232F3E;" value="&lt;b&gt;Amazon SageMaker Training Job&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#0B5345;&quot;&gt;Managed training · CPU instance&lt;/span&gt;" vertex="1">
+          <mxGeometry height="44" width="380" x="1038" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="sm_specs" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=12;fontColor=#232F3E;" value="&lt;div style=&quot;text-align:left;font-size:11.5px;line-height:1.45;&quot;&gt;&lt;b&gt;• Compute:&lt;/b&gt; Instance &lt;code&gt;ml.c5.xlarge&lt;/code&gt;&lt;br&gt;&lt;b&gt;• StoppingCondition:&lt;/b&gt; MaxRuntime &amp;le; 1h (3600s)&lt;br&gt;&lt;b&gt;• Environment:&lt;/b&gt; PyTorch CPU Container + Stable-Baselines3 + Gymnasium&lt;/div&gt;" vertex="1">
+          <mxGeometry height="80" width="455" x="982" y="346" as="geometry" />
+        </mxCell>
+        <mxCell id="sm_matrix" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#01A88D;strokeWidth=1.5;dashed=1;align=left;spacingLeft=54;fontSize=12;fontColor=#0B5345;" value="&lt;b&gt;Training Experiment Matrix&lt;/b&gt;&lt;br&gt;Chạy ma trận: &lt;b&gt;DQN / PPO &amp;times; 2 Environments&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10.5px;color:#495057;&quot;&gt;(Đánh giá định kỳ &amp;amp; xuất video rollout sau huấn luyện)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="90" width="450" x="985" y="445" as="geometry" />
+        </mxCell>
+        <mxCell id="sm_train_ico" parent="1" style="outlineConnect=0;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;shape=mxgraph.aws4.sagemaker_train;fillColor=#01A88D;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="36" width="36" x="998" y="472" as="geometry" />
+        </mxCell>
+        <mxCell id="cloudwatch" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDF2F8;strokeColor=#E7157B;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="170" width="490" x="965" y="610" as="geometry" />
+        </mxCell>
+        <mxCell id="cw_icon" parent="1" style="outlineConnect=0;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cloudwatch;fillColor=#E7157B;strokeColor=#ffffff;gradientColor=none;" value="" vertex="1">
+          <mxGeometry height="38" width="38" x="980" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="cw_header" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=13;fontColor=#232F3E;" value="&lt;b&gt;Amazon CloudWatch&lt;/b&gt; &lt;span style=&quot;font-size:11px;color:#A61058;&quot;&gt;· Logs · Metrics · Dashboard&lt;/span&gt;" vertex="1">
+          <mxGeometry height="30" width="380" x="1028" y="624" as="geometry" />
+        </mxCell>
+        <mxCell id="cw_logs" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#E7157B;strokeWidth=1.5;fontSize=11.5;" value="&lt;b&gt;Log Group&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10.5px;&quot;&gt;/aws/sagemaker/&lt;br&gt;TrainingJobs&lt;/span&gt;" vertex="1">
+          <mxGeometry height="96" width="146" x="982" y="668" as="geometry" />
+        </mxCell>
+        <mxCell id="cw_metrics" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#E7157B;strokeWidth=1.5;fontSize=11.5;" value="&lt;b&gt;Metrics&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10.5px;&quot;&gt;• eval_mean_reward&lt;br&gt;• CPUUtilization&lt;br&gt;• MemoryUtilization&lt;/span&gt;" vertex="1">
+          <mxGeometry height="96" width="152" x="1138" y="668" as="geometry" />
+        </mxCell>
+        <mxCell id="cw_dashboard" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#E7157B;strokeWidth=1.5;fontSize=11.5;" value="&lt;b&gt;Dashboard&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10.5px;&quot;&gt;Theo dõi tiến độ&lt;br&gt;training &amp;amp; tài nguyên&lt;br&gt;real-time&lt;/span&gt;" vertex="1">
+          <mxGeometry height="96" width="140" x="1300" y="668" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_git_local" edge="1" parent="1" source="git_repo" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#495057;strokeWidth=1.8;startArrow=classic;endArrow=classic;fontSize=11;fontStyle=1;labelBackgroundColor=#F8F9FA;" target="local_machine" value="git push / pull">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_local_s3" edge="1" parent="1" source="local_machine" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#3F8624;strokeWidth=2;fontSize=11;fontStyle=1;fontColor=#2B5B18;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="s3_code" value="1. Upload code">
+          <mxGeometry relative="1" x="-0.15" y="14" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="390" y="375" />
+              <mxPoint x="390" y="260" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_local_sm" edge="1" parent="1" source="local_machine" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0D6EFD;strokeWidth=2;fontSize=11;fontStyle=1;fontColor=#084298;labelBackgroundColor=#FFFDF9;exitX=1;exitY=0.65;exitDx=0;exitDy=0;entryX=0;entryY=0.8;entryDx=0;entryDy=0;" target="sagemaker_job" value="2. CreateTrainingJob (boto3)">
+          <mxGeometry relative="1" x="0.12" y="-12" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="390" y="447" />
+              <mxPoint x="390" y="592" />
+              <mxPoint x="890" y="592" />
+              <mxPoint x="890" y="503" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_iam_sm" edge="1" parent="1" source="iam_role" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#DD344C;strokeWidth=2;dashed=1;dashPattern=6 4;fontSize=11;fontStyle=1;fontColor=#B02A37;labelBackgroundColor=#FFFDF9;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.7;entryY=0;entryDx=0;entryDy=0;" target="sagemaker_job" value="AssumeRole (mượn quyền)">
+          <mxGeometry relative="1" x="0.05" y="75" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_s3_sm" edge="1" parent="1" source="s3_code" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#3F8624;strokeWidth=2;fontSize=11;fontStyle=1;fontColor=#2B5B18;labelBackgroundColor=#FFFDF9;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.18;entryDx=0;entryDy=0;" target="sagemaker_job" value="Lấy code (code/)">
+          <mxGeometry relative="1" x="0.05" y="14" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="880" y="260" />
+              <mxPoint x="880" y="326" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_sm_s3" edge="1" parent="1" source="sagemaker_job" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#01A88D;strokeWidth=2;fontSize=11;fontStyle=1;fontColor=#0B5345;labelBackgroundColor=#FFFDF9;exitX=0;exitY=0.45;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="s3_outputs" value="Đẩy model.zip, eval_logs.csv,&#xa;video .mp4 về S3">
+          <mxGeometry relative="1" x="-0.05" y="-26" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="880" y="403" />
+              <mxPoint x="880" y="342" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_sm_s3_vid" edge="1" parent="1" source="sagemaker_job" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#01A88D;strokeWidth=2;exitX=0;exitY=0.45;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="s3_videos" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="880" y="403" />
+              <mxPoint x="880" y="425" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_sm_cw" edge="1" parent="1" source="sagemaker_job" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#E7157B;strokeWidth=2;fontSize=11;fontStyle=1;fontColor=#A61058;labelBackgroundColor=#FFFDF9;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="cloudwatch" value="Đẩy stdout logs &amp; custom metrics">
+          <mxGeometry relative="1" x="0.05" y="102" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_s3_local" edge="1" parent="1" source="s3_bucket" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0D6EFD;strokeWidth=2;fontSize=11;fontStyle=1;fontColor=#084298;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.88;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="local_analysis" value="Tải CSV &amp; video .mp4 về phân tích">
+          <mxGeometry relative="1" x="0.08" y="-14" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="390" y="520" />
+              <mxPoint x="390" y="672" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
