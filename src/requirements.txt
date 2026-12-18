@@ -1,0 +1,4 @@
+# Dùng trong SageMaker container (đã có sẵn torch/numpy/boto3).
+gymnasium[classic-control]==0.29.1
+stable-baselines3==2.3.2
+moviepy==1.0.3

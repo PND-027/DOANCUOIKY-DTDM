@@ -9,3 +9,7 @@ __pycache__/
 bt
 PROJECT_SPEC.md
 WEEKLY_PLAN.md
+output/
+results/
+infra/build/
+code.zip

@@ -1,0 +1,8 @@
+# Dùng cho máy local
+numpy<2
+gymnasium[classic-control]==0.29.1
+stable-baselines3==2.3.2
+moviepy==1.0.3
+tensorboard
+boto3
+sagemaker>=2.200,<3
