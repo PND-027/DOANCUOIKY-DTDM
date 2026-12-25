@@ -61,3 +61,53 @@ python infra/download_results.py --job-name <TEN_JOB> --upload
 # 6. Dọn dẹp cuối mỗi phiên
 python infra/cleanup.py
 ```
+
+## 5. CloudWatch, IaC & Bảo mật (Tuần 3)
+*(Chạy trên PowerShell sau khi kích hoạt môi trường `.\.venv\Scripts\Activate.ps1`)*
+
+```powershell
+# 1. Kiểm tra credentials Learner Lab
+python -c "import boto3; print(boto3.Session().client('sts').get_caller_identity())"
+
+# 2. Validate & deploy CloudFormation stack rl-week3 (tạo CloudWatch Dashboard)
+@'
+import boto3, pathlib
+cf = boto3.client("cloudformation", region_name="us-east-1")
+body = pathlib.Path("infra/template.yaml").read_text(encoding="utf-8")
+cf.validate_template(TemplateBody=body)
+cf.create_stack(
+    StackName="rl-week3",
+    TemplateBody=body,
+    Parameters=[
+        {"ParameterKey": "Owner", "ParameterValue": "24110045"},
+        {"ParameterKey": "CreateBucket", "ParameterValue": "false"},
+    ],
+    Tags=[
+        {"Key": "Project", "Value": "RL-Gymnasium-SageMaker"},
+        {"Key": "Owner", "Value": "24110045"},
+    ],
+)
+cf.get_waiter("stack_create_complete").wait(StackName="rl-week3")
+print("CREATE_COMPLETE")
+'@ | python -
+
+# 3. Đối chiếu eval_logs.csv với CloudWatch Metrics
+python infra/compare_results.py
+
+# 4. Kiểm tra bảo mật S3 & trạng thái SageMaker Jobs
+@'
+import boto3
+sess = boto3.Session(region_name="us-east-1")
+acc = sess.client("sts").get_caller_identity()["Account"]
+bkt = f"rl-sagemaker-{acc}-us-east-1"
+
+s3 = sess.client("s3")
+print("PublicAccessBlock:", s3.get_public_access_block(Bucket=bkt)["PublicAccessBlockConfiguration"])
+print("Encryption:", s3.get_bucket_encryption(Bucket=bkt)["ServerSideEncryptionConfiguration"]["Rules"][0]["ApplyServerSideEncryptionByDefault"])
+print("Tags:", s3.get_bucket_tagging(Bucket=bkt)["TagSet"])
+
+sm = sess.client("sagemaker")
+for j in sm.list_training_jobs(NameContains="rl-")["TrainingJobSummaries"]:
+    print(j["TrainingJobName"], j["TrainingJobStatus"])
+'@ | python -
+```
