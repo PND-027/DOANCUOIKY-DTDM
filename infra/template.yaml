@@ -1,0 +1,131 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: RL Gymnasium on SageMaker - S3 bucket va CloudWatch Dashboard (tai su dung cho Phase 2-3)
+
+Parameters:
+  Owner:
+    Type: String
+    Default: "24110045"
+  CreateBucket:
+    Type: String
+    AllowedValues: ["true", "false"]
+    Default: "false"   # bucket da tao bang setup_s3.py thi giu "false"
+
+Conditions:
+  ShouldCreateBucket: !Equals [!Ref CreateBucket, "true"]
+
+Resources:
+  Bucket:
+    Type: AWS::S3::Bucket
+    Condition: ShouldCreateBucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      BucketName: !Sub "rl-sagemaker-${AWS::AccountId}-${AWS::Region}"
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        IgnorePublicAcls: true
+        BlockPublicPolicy: true
+        RestrictPublicBuckets: true
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      Tags:
+        - {Key: Project, Value: RL-Gymnasium-SageMaker}
+        - {Key: Owner, Value: !Ref Owner}
+
+  Dashboard:
+    Type: AWS::CloudWatch::Dashboard
+    Properties:
+      DashboardName: !Sub "rl-gymnasium-${AWS::Region}"
+      DashboardBody: !Sub |
+        {
+          "widgets": [
+            {
+              "type": "metric",
+              "x": 0,
+              "y": 0,
+              "width": 12,
+              "height": 6,
+              "properties": {
+                "title": "eval_mean_reward - CartPole (DQN vs PPO)",
+                "region": "${AWS::Region}",
+                "view": "timeSeries",
+                "metrics": [
+                  [
+                    {
+                      "expression": "SEARCH('{/aws/sagemaker/TrainingJobs,TrainingJobName} MetricName=\"eval_mean_reward\" cartpole', 'Maximum', 60)",
+                      "id": "e1"
+                    }
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "metric",
+              "x": 12,
+              "y": 0,
+              "width": 12,
+              "height": 6,
+              "properties": {
+                "title": "eval_mean_reward - Acrobot (DQN vs PPO)",
+                "region": "${AWS::Region}",
+                "view": "timeSeries",
+                "metrics": [
+                  [
+                    {
+                      "expression": "SEARCH('{/aws/sagemaker/TrainingJobs,TrainingJobName} MetricName=\"eval_mean_reward\" acrobot', 'Maximum', 60)",
+                      "id": "e1"
+                    }
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "metric",
+              "x": 0,
+              "y": 6,
+              "width": 12,
+              "height": 6,
+              "properties": {
+                "title": "CPUUtilization (ml.c5.xlarge, toi da 400%)",
+                "region": "${AWS::Region}",
+                "view": "timeSeries",
+                "metrics": [
+                  [
+                    {
+                      "expression": "SEARCH('{/aws/sagemaker/TrainingJobs,Host} MetricName=\"CPUUtilization\" rl', 'Average', 60)",
+                      "id": "e1"
+                    }
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "metric",
+              "x": 12,
+              "y": 6,
+              "width": 12,
+              "height": 6,
+              "properties": {
+                "title": "MemoryUtilization (%)",
+                "region": "${AWS::Region}",
+                "view": "timeSeries",
+                "metrics": [
+                  [
+                    {
+                      "expression": "SEARCH('{/aws/sagemaker/TrainingJobs,Host} MetricName=\"MemoryUtilization\" rl', 'Average', 60)",
+                      "id": "e1"
+                    }
+                  ]
+                ]
+              }
+            }
+          ]
+        }
+
+Outputs:
+  BucketName:
+    Value: !Sub "rl-sagemaker-${AWS::AccountId}-${AWS::Region}"
+  DashboardName:
+    Value: !Ref Dashboard

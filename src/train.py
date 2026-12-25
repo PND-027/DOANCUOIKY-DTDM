@@ -56,8 +56,9 @@ def resolve_dirs(output_dir):
 class CsvEvalCallback(EvalCallback):
     """EvalCallback + ghi CSV + in metrics dạng key=value (để CloudWatch regex ở Tuần 3)."""
 
-    def __init__(self, *args, csv_path, **kwargs):
+    def __init__(self, *args, csv_path, tag="", **kwargs):
         super().__init__(*args, **kwargs)
+        self.tag = tag
         self.csv_path = Path(csv_path)
         with open(self.csv_path, "w", newline="") as f:
             csv.writer(f).writerow(
@@ -81,7 +82,7 @@ class CsvEvalCallback(EvalCallback):
             with open(self.csv_path, "a", newline="") as f:
                 csv.writer(f).writerow(row)
             print(
-                f"[METRIC] timesteps={row[0]} eval_mean_reward={row[1]:.2f} "
+                f"[METRIC] {self.tag} timesteps={row[0]} eval_mean_reward={row[1]:.2f} "
                 f"eval_std_reward={row[2]:.2f} eval_mean_ep_length={row[3]:.1f}",
                 flush=True,
             )
@@ -126,6 +127,7 @@ def main():
     else:
         train_env = Monitor(gym.make(args.env_id), filename=str(data_dir / "train_monitor"))
     eval_env = Monitor(gym.make(args.env_id))
+    eval_env.reset(seed=args.seed + 1000)  # đánh giá tái lập được
 
     if args.algo == "dqn" and not isinstance(train_env.action_space, gym.spaces.Discrete):
         raise SystemExit("DQN chỉ hỗ trợ action space rời rạc. Hãy dùng --algo ppo.")
@@ -145,6 +147,7 @@ def main():
         best_model_save_path=str(data_dir / "best_model"),
         log_path=str(data_dir / "eval_npz"),
         csv_path=data_dir / "eval_logs.csv",
+        tag=f"algo={args.algo} env={args.env_id} seed={args.seed}",
     )
 
     model.learn(total_timesteps=args.total_timesteps, callback=callback)

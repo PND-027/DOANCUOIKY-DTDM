@@ -32,7 +32,7 @@ MATRIX = [
 ]
 # Regex đọc từ dòng "[METRIC] timesteps=1000 eval_mean_reward=190.00 ..." trong src/train.py
 METRIC_DEFINITIONS = [
-    {"Name": "timesteps", "Regex": r"timesteps=([0-9]+)"},
+    {"Name": "timesteps", "Regex": r"\[METRIC\].*? timesteps=([0-9]+)"},
     {"Name": "eval_mean_reward", "Regex": r"eval_mean_reward=(-?[0-9\.]+)"},
     {"Name": "eval_std_reward", "Regex": r"eval_std_reward=(-?[0-9\.]+)"},
     {"Name": "eval_mean_ep_length", "Regex": r"eval_mean_ep_length=(-?[0-9\.]+)"},
